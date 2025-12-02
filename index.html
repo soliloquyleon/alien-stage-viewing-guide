@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alien Stage Reaction Guide</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        a {
+            color: #bb86fc;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: #e0b0ff;
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+            margin-bottom: 0.5rem;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a0a0a0;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .how-to-use {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #8a2be2;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .how-to-use h2 {
+            margin-top: 0;
+            color: #bb86fc;
+            font-size: 1.1rem;
+        }
+
+        /* Round containers */
+        .round {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Main details/summary styling */
+        details {
+            margin: 0;
+        }
+
+        summary {
+            cursor: pointer;
+            padding: 1rem 1.5rem;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: background 0.2s;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::before {
+            content: '▸';
+            transition: transform 0.2s;
+            font-size: 0.9rem;
+        }
+
+        details[open] > summary::before {
+            transform: rotate(90deg);
+        }
+
+        summary:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Round header styling */
+        .round > details > summary {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff;
+            background: rgba(138, 43, 226, 0.2);
+        }
+
+        .round > details > summary:hover {
+            background: rgba(138, 43, 226, 0.3);
+        }
+
+        /* Section styling */
+        .section-content {
+            padding: 0 1rem 1rem 1rem;
+        }
+
+        .section {
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .section summary {
+            padding: 0.75rem 1rem;
+            font-weight: 500;
+        }
+
+        /* Pre-episode - safe, inviting */
+        .pre-episode summary {
+            color: #81c784;
+        }
+
+        .pre-episode summary::after {
+            content: '✓ Safe';
+            margin-left: auto;
+            font-size: 0.75rem;
+            opacity: 0.7;
+            font-weight: normal;
+        }
+
+        /* Episode - neutral */
+        .episode summary {
+            color: #64b5f6;
+        }
+
+        .episode summary::after {
+            content: '🎬 Watch';
+            margin-left: auto;
+            font-size: 0.75rem;
+            opacity: 0.7;
+            font-weight: normal;
+        }
+
+        /* Post-episode - spoiler warning */
+        .post-episode summary {
+            color: #ff8a65;
+        }
+
+        .post-episode summary::after {
+            content: '⚠️ Spoilers';
+            margin-left: auto;
+            font-size: 0.75rem;
+            opacity: 0.9;
+            font-weight: normal;
+        }
+
+        /* Content inside sections */
+        .content {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .content ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .content li {
+            margin-bottom: 0.75rem;
+        }
+
+        .content a {
+            color: #bb86fc;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .content a:hover {
+            color: #e0b0ff;
+            text-decoration: underline;
+        }
+
+        .credit {
+            font-size: 0.85rem;
+            color: #888;
+            margin-left: 0.5rem;
+        }
+
+        .note {
+            font-size: 0.9rem;
+            color: #a0a0a0;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        /* Spoiler blur effect - optional fun feature */
+        .spoiler-blur {
+            filter: blur(4px);
+            transition: filter 0.3s;
+            cursor: pointer;
+        }
+
+        .spoiler-blur:hover {
+            filter: blur(0);
+        }
+
+        /* Spoiler reveal system for post-episode */
+        .spoiler-wrapper {
+            position: relative;
+        }
+
+        .spoiler-content {
+            filter: blur(8px);
+            pointer-events: none;
+            user-select: none;
+            transition: filter 0.3s ease;
+        }
+
+        .spoiler-content.revealed {
+            filter: none;
+            pointer-events: auto;
+            user-select: auto;
+        }
+
+        .spoiler-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            z-index: 10;
+            border-radius: 8px;
+        }
+
+        .spoiler-overlay.hidden {
+            display: none;
+        }
+
+        .spoiler-reveal-btn {
+            background: rgba(255, 138, 101, 0.9);
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .spoiler-reveal-btn:hover {
+            background: rgba(255, 138, 101, 1);
+            transform: scale(1.05);
+        }
+
+        /* Emoji icons for rounds */
+        .round-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Collapse button for comics */
+        .collapse-btn {
+            display: block;
+            width: 100%;
+            margin-top: 1rem;
+            padding: 0.5rem;
+            background: rgba(138, 43, 226, 0.3);
+            border: 1px solid rgba(138, 43, 226, 0.5);
+            border-radius: 6px;
+            color: #bb86fc;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .collapse-btn:hover {
+            background: rgba(138, 43, 226, 0.5);
+        }
+    </style>
+    <script>
+        function collapseComic(btn) {
+            const details = btn.closest('details');
+            if (details) {
+                details.open = false;
+                details.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function revealSpoilers(btn) {
+            const wrapper = btn.closest('.spoiler-wrapper');
+            if (wrapper) {
+                const overlay = wrapper.querySelector('.spoiler-overlay');
+                const content = wrapper.querySelector('.spoiler-content');
+                if (overlay) overlay.classList.add('hidden');
+                if (content) content.classList.add('revealed');
+            }
+        }
+    </script>
+
+    <img src="https://i.imgur.com/vOPvR2c.png" alt="Anakt Logo" class="site-logo" style="position: fixed; top: 1.5rem; left: 1.5rem; width: 60px; height: 60px; z-index: 100;">
+
+    <div class="container">
+        <h1>Alien Stage Reaction Guide</h1>
+        <p class="subtitle">A spoiler-conscious viewing guide</p>
+
+        <div class="how-to-use">
+            <h2>How to Use This Guide</h2>
+            <p>Alien Stage is a series of animations on YouTube led by <strong>VIVINOS</strong> in collaboration with <strong>QMENG</strong> and produced by <strong>STUDIO LICO</strong>.</p>
+            <p style="margin-top: 0.75rem;">Each round has three sections:</p>
+            <ul style="margin-top: 0.5rem;">
+                <li><strong>Pre-Episode</strong> — Safe for the section it's in, but contains spoilers if you haven't watched the previous video.</li>
+                <li><strong>Episode</strong> — The main content to watch.</li>
+                <li><strong>Post-Episode</strong> — Spoilers for the section it's in. Watch after you've seen the episode!</li>
+            </ul>
+            <p style="margin-top: 0.75rem;">I've kept all monetized posts out of this document — this only includes publicly available content. I've also left out my own opinions to keep your perspective fresh!</p>
+            <p style="margin-top: 0.75rem;"><strong>Note:</strong> Content listed as "(News Article)" refers to fictional in-universe news articles — they're part of the story's world-building!</p>
+            <p style="margin-top: 0.5rem;"><strong>Note:</strong> Some comics have been reordered to where I felt they fit best contextually, rather than when they were originally released.</p>
+            <p style="margin-top: 0.75rem;">If you want to support Alien Stage:</p>
+            <ul style="margin-top: 0.5rem;">
+                <li><a href="https://x.com/Official_ALNST">Official Alien Stage Twitter</a></li>
+                <li><a href="https://www.patreon.com/vivinos">Patreon</a></li>
+                <li><a href="https://www.youtube.com/@VIVINOS">YouTube Channel</a></li>
+            </ul>
+        </div>
+
+        <!-- ROUND 1 -->
+        <div class="round">
+            <details>
+                <summary>Round 1</summary>
+                <div class="section-content">
+                    
+                    <div class="section pre-episode">
+                        <details>
+                            <summary>Pre-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <p class="note">Nothing here — go straight to the episode!</p>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section episode">
+                        <details>
+                            <summary>Episode</summary>
+                            <div class="content">
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/qQlVtAiFARI" title="ALIEN STAGE - Round 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="margin: 0.5rem 0 0 0; font-weight: 600; color: #bb86fc; text-align: center;">ALIEN STAGE - Round 1</p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section post-episode">
+                        <details>
+                            <summary>Post-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <h4 style="margin-top: 0; color: #bb86fc;">Introduced Characters</h4>
+                                <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                                    <div style="flex: 2; min-width: 280px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://pbs.twimg.com/media/GZZ-nsQXcAMJLkl?format=jpg&name=large" alt="Mizi Profile" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0; margin-bottom: 0.5rem;"><strong>Mizi</strong> — Age 22, Anakt Garden 50th Class</p>
+                                        <p style="margin: 0; font-size: 0.85rem; text-align: left; color: #b0b0b0;">
+                                            Birthday: 08/20<br>
+                                            Physicals: 162cm / 50kg<br>
+                                            Likes: Sua, Anakt artificial flowers, toothbrushes<br>
+                                            Dislikes: Vegetables, studying<br>
+                                            Talent: Scary stories
+                                        </p>
+                                        <span class="credit">Profile translation: <a href="https://x.com/WhataFruit">@WhataFruit</a></span>
+                                    </div>
+                                    <div style="flex: 2; min-width: 280px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://pbs.twimg.com/media/GZZ-nsRW4AALS45?format=jpg&name=large" alt="Sua Profile" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0; margin-bottom: 0.5rem;"><strong>Sua</strong> — Age 23, Anakt Garden 50th Class</p>
+                                        <p style="margin: 0; font-size: 0.85rem; text-align: left; color: #b0b0b0;">
+                                            Birthday: 12/22<br>
+                                            Physicals: 158cm / 48kg<br>
+                                            Likes: Mizi, singing, stars<br>
+                                            Dislikes: Unfamiliar things<br>
+                                            Talent: Quick mental arithmetics
+                                        </p>
+                                        <span class="credit">Profile translation: <a href="https://x.com/WhataFruit">@WhataFruit</a></span>
+                                    </div>
+                                </div>
+                                
+                                <h4 style="color: #bb86fc;">Additional Content</h4>
+                                <ul>
+                                    <li>
+                                        📰 <a href="https://www.patreon.com/posts/eng-my-clematis-79486927">My Clematis: The First Ever Harmony (News Article)</a>
+                                        <span class="credit">— VIVINOS Patreon (Public Post)</span>
+                                    </li>
+                                    <li>
+                                        📰 <a href="https://www.patreon.com/posts/eng-alien-stage-79486392">Behind the Scenes Interview: Mizi and Sua (News Article)</a>
+                                        <span class="credit">— VIVINOS Patreon (Public Post)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                </div>
+            </details>
+        </div>
+
+        <!-- INTRO -->
+        <div class="round">
+            <details>
+                <summary>INTRO</summary>
+                <div class="section-content">
+                    
+                    <div class="section pre-episode">
+                        <details>
+                            <summary>Pre-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <ul>
+                                    <li>
+                                        <a href="https://alienstage_eng.creatorlink.net/%EC%95%84%EB%82%99%ED%8A%B8%EA%B0%80%EB%93%A0">Anakt Garden Website (In-Lore)</a>
+                                        <span class="credit">— VIVINOS</span>
+                                    </li>
+                                </ul>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section episode">
+                        <details>
+                            <summary>Episode</summary>
+                            <div class="content">
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/vYikmsPVq_c" title="ALIEN STAGE - INTRO" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="margin: 0.5rem 0 0 0; font-weight: 600; color: #bb86fc; text-align: center;">ALIEN STAGE - INTRO</p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section post-episode">
+                        <details>
+                            <summary>Post-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <p class="note">Nothing here — move on to Round 2!</p>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                </div>
+            </details>
+        </div>
+
+        <!-- ROUND 2 -->
+        <div class="round">
+            <details>
+                <summary>Round 2</summary>
+                <div class="section-content">
+                    
+                    <div class="section pre-episode">
+                        <details>
+                            <summary>Pre-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <p class="note">Nothing here — go straight to the episode!</p>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section episode">
+                        <details>
+                            <summary>Episode</summary>
+                            <div class="content">
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/BEEp4WBaD7w" title="ALIEN STAGE - Round 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="margin: 0.5rem 0 0 0; font-weight: 600; color: #bb86fc; text-align: center;">ALIEN STAGE - Round 2</p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section post-episode">
+                        <details>
+                            <summary>Post-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <h4 style="margin-top: 0; color: #bb86fc;">Introduced Characters</h4>
+                                <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                                    <div style="flex: 2; min-width: 280px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://pbs.twimg.com/media/GZZ-nsRXcAAlk1L?format=jpg&name=large" alt="Till Profile" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0; margin-bottom: 0.5rem;"><strong>Till</strong> — Age 21, Anakt Garden 50th Class</p>
+                                        <p style="margin: 0; font-size: 0.85rem; text-align: left; color: #b0b0b0;">
+                                            Birthday: 06/21<br>
+                                            Physicals: 178cm / 71kg<br>
+                                            Likes: Mizi, composition, doodling<br>
+                                            Dislikes: Every single Segyein, including Urak<br>
+                                            Talent: Flower art
+                                        </p>
+                                        <span class="credit">Profile translation: <a href="https://x.com/WhataFruit">@WhataFruit</a></span>
+                                    </div>
+                                    <div style="flex: 1; min-width: 120px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://static.wikia.nocookie.net/alien-stage/images/c/cd/Acorn.png/revision/latest?cb=20240605181417" alt="Acorn Profile" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0;"><strong>Acorn</strong></p>
+                                    </div>
+                                    <div style="flex: 1; min-width: 120px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://pbs.twimg.com/media/FsWkvSsaUAAATWS?format=jpg&name=large" alt="Freddie" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0;"><strong>Freddie :(</strong></p>
+                                    </div>
+                                </div>
+                                
+                                <h4 style="color: #bb86fc;">Comics</h4>
+                                
+                                <!-- Seating -->
+                                <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                    <summary style="padding: 0.75rem; cursor: pointer;">Seating</summary>
+                                    <div style="padding: 0 1rem 1rem 1rem;">
+                                        <p style="margin-bottom: 1rem;">
+                                            <a href="https://x.com/Official_ALNST/status/1923302415211937981">Original</a><br>
+                                            <a href="https://x.com/WhataFruit/status/1923361791720964135">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                                        </p>
+                                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                            <img src="https://pbs.twimg.com/media/GrEnO4lWEAAzpLv?format=jpg&name=4096x4096" alt="Seating panel 1" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GrEnO4rX0AAfkeW?format=jpg&name=4096x4096" alt="Seating panel 2" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GrEnO5QWsAAViza?format=jpg&name=4096x4096" alt="Seating panel 3" style="max-width: 100%; border-radius: 6px;">
+                                        </div>
+                                        <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                                    </div>
+                                </details>
+
+                                <!-- Nerves -->
+                                <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                    <summary style="padding: 0.75rem; cursor: pointer;">Nerves</summary>
+                                    <div style="padding: 0 1rem 1rem 1rem;">
+                                        <p style="margin-bottom: 1rem;">
+                                            <a href="https://x.com/Official_ALNST/status/1634116031152295937">Original</a><br>
+                                            <a href="https://x.com/WhataFruit/status/1850332010704732268">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                                        </p>
+                                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                            <img src="https://pbs.twimg.com/media/Ga2zE-JXcAAzFcm?format=png&name=small" alt="Nerves panel 1" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Ga2zE-JXUAA1ltv?format=png&name=900x900" alt="Nerves panel 2" style="max-width: 100%; border-radius: 6px;">
+                                        </div>
+                                        <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                                    </div>
+                                </details>
+
+                                <h4 style="color: #bb86fc;">Additional Content</h4>
+                                <ul>
+                                    <li>
+                                        📰 <a href="https://alienstage_eng.creatorlink.net/%ED%8B%B8-%EA%B8%B0%EC%82%AC">Unbelievable! Segyein Killing Performance!! (News Article)</a>
+                                        <span class="credit">— VIVINOS</span>
+                                    </li>
+                                </ul>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                </div>
+            </details>
+        </div>
+
+
+        <!-- ROUND 3 -->
+        <div class="round">
+            <details>
+                <summary>Round 3</summary>
+                <div class="section-content">
+                    
+                    <div class="section pre-episode">
+                        <details>
+                            <summary>Pre-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <p class="note">Nothing here — go straight to the episode!</p>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section episode">
+                        <details>
+                            <summary>Episode</summary>
+                            <div class="content">
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/2cFnfD4iZzM" title="ALIEN STAGE - Round 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="margin: 0.5rem 0 0 0; font-weight: 600; color: #bb86fc; text-align: center;">ALIEN STAGE - Round 3</p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section post-episode">
+                        <details>
+                            <summary>Post-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <h4 style="margin-top: 0; color: #bb86fc;">Introduced Characters</h4>
+                                <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                                    <div style="flex: 2; min-width: 280px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://pbs.twimg.com/media/GZZ-nsQX0AEhguC?format=jpg&name=large" alt="Ivan Profile" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0; margin-bottom: 0.5rem;"><strong>Ivan</strong> — Age 22, Anakt Garden 50th Class</p>
+                                        <p style="margin: 0; font-size: 0.85rem; text-align: left; color: #b0b0b0;">
+                                            Birthday: 02/14<br>
+                                            Physicals: 186cm / 78kg<br>
+                                            Likes: Classic literature<br>
+                                            Dislikes: Ignorance and disrespect<br>
+                                            Talent: Striking rocks to start fires
+                                        </p>
+                                        <span class="credit">Profile translation: <a href="https://x.com/WhataFruit">@WhataFruit</a></span>
+                                    </div>
+                                    <div style="flex: 1; min-width: 120px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://static.wikia.nocookie.net/alien-stage/images/4/4c/Marty.png/revision/latest?cb=20241102131726" alt="Marty Profile" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0;"><strong>Marty</strong></p>
+                                    </div>
+                                </div>
+                                
+                                <h4 style="color: #bb86fc;">Comics</h4>
+                                
+                                <!-- Seating 2 -->
+                                <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                    <summary style="padding: 0.75rem; cursor: pointer;">Seating 2</summary>
+                                    <div style="padding: 0 1rem 1rem 1rem;">
+                                        <p style="margin-bottom: 1rem;">
+                                            <a href="https://x.com/Official_ALNST/status/1920765699590394298">Original</a><br>
+                                            <a href="https://x.com/WhataFruit/status/1920824924299559237">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                                        </p>
+                                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                            <img src="https://pbs.twimg.com/media/Gqgj41iXUAAmWnP?format=jpg&name=4096x4096" alt="Seating 2 panel 1" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gqgj405XYAAIXzr?format=jpg&name=4096x4096" alt="Seating 2 panel 2" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gqgj404XIAA8K4B?format=jpg&name=4096x4096" alt="Seating 2 panel 3" style="max-width: 100%; border-radius: 6px;">
+                                        </div>
+                                        <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                                    </div>
+                                </details>
+
+                                <!-- Napping -->
+                                <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                    <summary style="padding: 0.75rem; cursor: pointer;">Napping</summary>
+                                    <div style="padding: 0 1rem 1rem 1rem;">
+                                        <p style="margin-bottom: 1rem;">
+                                            <a href="https://x.com/Official_ALNST/status/1793929942591218153">Original</a><br>
+                                            <a href="https://x.com/WhataFruit/status/1843721679182409955">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                                        </p>
+                                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                            <img src="https://pbs.twimg.com/media/GZY3FMCWgAA128v?format=jpg&name=4096x4096" alt="Napping panel 1" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZY3FMCWQAA2lyt?format=jpg&name=4096x4096" alt="Napping panel 2" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZY3FNJXwAA4NT-?format=png&name=4096x4096" alt="Napping panel 3" style="max-width: 100%; border-radius: 6px;">
+                                        </div>
+                                        <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                                    </div>
+                                </details>
+
+                                <h4 style="color: #bb86fc;">Additional Content</h4>
+                                <ul>
+                                    <li>
+                                        <a href="https://www.patreon.com/posts/eng-anakt-garden-87172540">A Child's Diary Entries</a>
+                                        <span class="credit">— VIVINOS Patreon (Public Post)</span>
+                                    </li>
+                                    <li>
+                                        📰 <a href="https://www.patreon.com/posts/eng-anakt-garden-107506142">Anakt Garden Outstanding Student Interview (News Article)</a>
+                                        <span class="credit">— VIVINOS Patreon (Public Post)</span>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.patreon.com/posts/eng-translation-87172786">Anakt Garden 50th Class Graduation Messages</a>
+                                        <span class="credit">— VIVINOS Patreon (Public Post)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                </div>
+            </details>
+        </div>
+
+        <!-- ROUND 4 -->
+        <div class="round">
+            <details>
+                <summary>Round 4</summary>
+                <div class="section-content">
+                    
+                    <div class="section pre-episode">
+                        <details>
+                            <summary>Pre-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <p class="note">...</p>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section episode">
+                        <details>
+                            <summary>Episode</summary>
+                            <div class="content">
+                                <p class="note">You've been bamboozled, there isn't one.</p>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section post-episode">
+                        <details>
+                            <summary>Post-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <p class="note">...</p>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                </div>
+            </details>
+        </div>
+
+
+        <!-- ROUND 5 -->
+        <div class="round">
+            <details>
+                <summary>Round 5</summary>
+                <div class="section-content">
+                    
+                    <div class="section pre-episode">
+                        <details>
+                            <summary>Pre-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                    <li>
+                                        📰 <a href="https://www.patreon.com/posts/eng-legendary-80469620">A Legendary Comeback Coming Soon! (News Article)</a>
+                                        <span class="credit">— VIVINOS Patreon (Public Post)</span>
+                                    </li>
+                                    <li>
+                                        📰 <a href="https://www.patreon.com/posts/eng-interview-81167001">Interview with Luka (News Article)</a>
+                                        <span class="credit">— VIVINOS Patreon (Public Post)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section episode">
+                        <details>
+                            <summary>Episode</summary>
+                            <div class="content">
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/VgPo3q01kbg" title="ALIEN STAGE - Round 5" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="margin: 0.5rem 0 0 0; font-weight: 600; color: #bb86fc; text-align: center;">ALIEN STAGE - Round 5</p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section post-episode">
+                        <details>
+                            <summary>Post-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <h4 style="margin-top: 0; color: #bb86fc;">Introduced Characters</h4>
+                                <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                                    <div style="flex: 2; min-width: 280px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://pbs.twimg.com/media/GZZ-9-1XwAAHBry?format=jpg&name=large" alt="Luka Profile" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0; margin-bottom: 0.5rem;"><strong>Luka</strong> — Age 30, Anakt Garden 49th Class</p>
+                                        <p style="margin: 0; font-size: 0.85rem; text-align: left; color: #b0b0b0;">
+                                            Birthday: 12/23<br>
+                                            Physicals: 174cm / 63kg<br>
+                                            Likes: Unknown<br>
+                                            Dislikes: Unknown<br>
+                                            Talent: Leg splits
+                                        </p>
+                                        <span class="credit">Profile translation: <a href="https://x.com/WhataFruit">@WhataFruit</a></span>
+                                    </div>
+                                    <div style="flex: 1; min-width: 120px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://static.wikia.nocookie.net/alien-stage/images/3/39/Durian.png/revision/latest?cb=20250131184914" alt="Durian" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0;"><strong>Durian</strong></p>
+                                    </div>
+                                    <div style="flex: 1; min-width: 120px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://static.wikia.nocookie.net/alien-stage/images/6/6a/Heperu_Round_5.png/revision/latest/scale-to-width-down/1000?cb=20240602043413" alt="Heperu" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0;"><strong>Heperu</strong> — Luka's Guardian</p>
+                                    </div>
+                                </div>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                </div>
+            </details>
+        </div>
+
+
+
+        <!-- MIZISUA -->
+        <div class="round">
+            <details>
+                <summary>MiziSua</summary>
+                <div class="section-content">
+                    
+                    <div class="section pre-episode">
+                        <details>
+                            <summary>Pre-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <p class="note">Nothing here — go straight to the episode!</p>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section episode">
+                        <details>
+                            <summary>Episode</summary>
+                            <div class="content">
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/BiD7u0Svsvk" title="ALIEN STAGE - MiziSua" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="margin: 0.5rem 0 0 0; font-weight: 600; color: #bb86fc; text-align: center;">ALIEN STAGE - MiziSua</p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section post-episode">
+                        <details>
+                            <summary>Post-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <h4 style="margin-top: 0; color: #bb86fc;">Introduced Characters</h4>
+                                <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                                    <div style="flex: 1; min-width: 250px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://i.namu.wiki/i/ZQ0uZboZjsCOJs3lnKHDfYRCWltfEiED5P8wLYgHNnnJPb9kCVHsZRgZdk4IzWAht-ZSfmDmRWBsnKfHVPR9_vEp1p5zEntVoZJiEZDOcfZzd3ccAum9dnjUuo0_8dF5Wk5gWWTV9vSaTnavZ5swRUnr9VNNuFmqBmyYWmSPq_g.webp" alt="Shine" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0;"><strong>Shine</strong> — Mizi's Guardian</p>
+                                    </div>
+                                    <div style="flex: 1; min-width: 250px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://i.namu.wiki/i/ZQ0uZboZjsCOJs3lnKHDfeQVYOaf1L4rwteyFqAvpPYzy3CUEOt8p-_Vd3ez_6hpGxii8uOfwnLrGR5DbQmJ5yzDp7MTnL8aMe0dpUvZS8Yy1EPogpeSAsxnXhdFvRDXTnXS0jVt7nmxf779qxkJfQ3pD92ZRNsD7sPOAn2PmFE.webp" alt="Nigeh" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0;"><strong>Nigeh</strong> — Sua's Guardian</p>
+                                    </div>
+                                </div>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                </div>
+            </details>
+        </div>
+
+
+        <!-- TOP 3 -->
+        <div class="round">
+            <details>
+                <summary>TOP 3</summary>
+                <div class="section-content">
+                    
+                    <div class="section pre-episode">
+                        <details>
+                            <summary>Pre-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <p class="note">Nothing here — go straight to the episode!</p>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section episode">
+                        <details>
+                            <summary>Episode</summary>
+                            <div class="content">
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/0XGAV1weF00" title="ALIEN STAGE - TOP 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="margin: 0.5rem 0 0 0; font-weight: 600; color: #bb86fc; text-align: center;">ALIEN STAGE - TOP 3</p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section post-episode">
+                        <details>
+                            <summary>Post-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <h4 style="margin-top: 0; color: #bb86fc;">Comics</h4>
+                                
+                                <!-- Piggyback Ride -->
+                                <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                    <summary style="padding: 0.75rem; cursor: pointer;">Piggyback Ride</summary>
+                                    <div style="padding: 0 1rem 1rem 1rem;">
+                                        <p style="margin-bottom: 1rem;">
+                                            <a href="https://x.com/Official_ALNST/status/1702608199516672091">Original</a><br>
+                                            <a href="https://x.com/WhataFruit/status/1842312412210274632">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                                        </p>
+                                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                            <img src="https://pbs.twimg.com/media/GZE1XHbXMAAH1YZ?format=png&name=4096x4096" alt="Piggyback Ride panel 1" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZE1XG5W4AAasK0?format=png&name=4096x4096" alt="Piggyback Ride panel 2" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZE1XG7XwAALuKg?format=png&name=4096x4096" alt="Piggyback Ride panel 3" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZE1XG8WMAAivvY?format=png&name=4096x4096" alt="Piggyback Ride panel 4" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZE1Z0UWIAAerYQ?format=jpg&name=4096x4096" alt="Piggyback Ride panel 5" style="max-width: 100%; border-radius: 6px;">
+                                        </div>
+                                        <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                                    </div>
+                                </details>
+
+                                <!-- The Word -->
+                                <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                    <summary style="padding: 0.75rem; cursor: pointer;">The Word</summary>
+                                    <div style="padding: 0 1rem 1rem 1rem;">
+                                        <p style="margin-bottom: 1rem;">
+                                            <a href="https://x.com/Official_ALNST/status/1705144920153944109">Original</a><br>
+                                            <a href="https://x.com/WhataFruit/status/1842385670565658736">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                                        </p>
+                                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                            <img src="https://pbs.twimg.com/media/GZF39NrXwAAkj9M?format=jpg&name=4096x4096" alt="The Word panel 1" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZF39NqXYAAzl2P?format=jpg&name=large" alt="The Word panel 2" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZF39NoW4AAJ8hX?format=jpg&name=large" alt="The Word panel 3" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZF39NsXwAA3RJA?format=jpg&name=4096x4096" alt="The Word panel 4" style="max-width: 100%; border-radius: 6px;">
+                                        </div>
+                                        <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                                    </div>
+                                </details>
+                            </div>
+                        </details>
+                    </div>
+
+                </div>
+            </details>
+        </div>
+        <!-- ALL IN -->
+        <div class="round">
+            <details>
+                <summary>All In</summary>
+                <div class="section-content">
+                    
+                    <div class="section pre-episode">
+                        <details>
+                            <summary>Pre-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <h4 style="margin-top: 0; color: #bb86fc;">Additional Content</h4>
+                                <ul>
+                                    <li>
+                                        <img src="https://static.wikia.nocookie.net/alien-stage/images/3/32/Hyuna_-_Wanted_Poster.jpg/revision/latest?cb=20240328083800" alt="Hyuna Wanted Poster" style="max-width: 100%; border-radius: 6px; margin-top: 0.5rem;">
+                                        <p class="note">Wanted Poster</p>
+                                    </li>
+                                </ul>
+
+                                <h4 style="color: #bb86fc;">Comics</h4>
+                                
+                                <!-- On the Stage -->
+                                <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                    <summary style="padding: 0.75rem; cursor: pointer;">On the Stage</summary>
+                                    <div style="padding: 0 1rem 1rem 1rem;">
+                                        <p style="margin-bottom: 1rem;">
+                                            <a href="https://x.com/Official_ALNST/status/1748269091142693276">Original</a><br>
+                                            <a href="https://x.com/WhataFruit/status/1842758087423259048">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                                        </p>
+                                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                            <img src="https://pbs.twimg.com/media/GZLKpCcW0AAc7PP?format=jpg&name=large" alt="On the Stage panel 1" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZLKpC8WYAAfQiG?format=jpg&name=large" alt="On the Stage panel 2" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZLKpCeWQAAWFVq?format=jpg&name=large" alt="On the Stage panel 3" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZLKpCeW0AAoTOz?format=jpg&name=large" alt="On the Stage panel 4" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZLK1f6XoAAIu4j?format=jpg&name=large" alt="On the Stage panel 5" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZLK1f7XQAAeL5R?format=jpg&name=large" alt="On the Stage panel 6" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZLK1f_W8AAHDBM?format=jpg&name=large" alt="On the Stage panel 7" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZLK1gRXIAAIS9w?format=jpg&name=large" alt="On the Stage panel 8" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZLLa5uXAAA9EAW?format=jpg&name=large" alt="On the Stage panel 9" style="max-width: 100%; border-radius: 6px;">
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section episode">
+                        <details>
+                            <summary>Episode</summary>
+                            <div class="content">
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/DIaeHN3sNtk" title="ALIEN STAGE - All In" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="margin: 0.5rem 0 0 0; font-weight: 600; color: #bb86fc; text-align: center;">ALIEN STAGE - All In</p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section post-episode">
+                        <details>
+                            <summary>Post-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <h4 style="margin-top: 0; color: #bb86fc;">Introduced Characters</h4>
+                                <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                                    <div style="flex: 2; min-width: 280px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://pbs.twimg.com/media/GZZ-9-0XUAAlgMW?format=jpg&name=large" alt="Hyuna Profile" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0; margin-bottom: 0.5rem;"><strong>Hyuna</strong> — Age 27, Anakt Garden 49th Class</p>
+                                        <p style="margin: 0; font-size: 0.85rem; text-align: left; color: #b0b0b0;">
+                                            Birthday: 09/05<br>
+                                            Physicals: 181cm / 67kg<br>
+                                            Likes: Cigarettes and alcohol<br>
+                                            Dislikes: Unknown<br>
+                                            Talent: Voice impressions
+                                        </p>
+                                        <span class="credit">Profile translation: <a href="https://x.com/WhataFruit">@WhataFruit</a></span>
+                                    </div>
+                                    <div style="flex: 1; min-width: 120px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://static.wikia.nocookie.net/alien-stage/images/3/33/Hyun-Woo.png/revision/latest?cb=20240116005408" alt="Hyun Woo" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0;"><strong>Hyun Woo</strong></p>
+                                    </div>
+                                    <div style="flex: 1; min-width: 120px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://i.namu.wiki/i/ZQ0uZboZjsCOJs3lnKHDfSAeg2rfHP3M2kIoY1MGu4Chu92D65kyfD6r-AZ29v7ub8Lan6JyS2qNnP3f7O8bYMWeTntiwvK5Ajz2cFW0gHqX8XxWQgU3klwZG_rg-iXXM2EctNun-VqBlaR3YkqZyZakiQ8MC3e0IG8oKo9IUSY.webp" alt="Isaac" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0;"><strong>Isaac</strong></p>
+                                    </div>
+                                    <div style="flex: 1; min-width: 120px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://i.namu.wiki/i/ZQ0uZboZjsCOJs3lnKHDfePDd6ZiuEVGC1hchx2iYN2TjjeN5ALs4yoOaaZSiUpZ_zzc1w0K04VwdxknPtDLrtyC0u-UfMaifgDZypA_JhRYVm5TaF_wO5NVqfM_BGGXdct83Z4BBWvXdX8cy_VmX0i4aCIFtda5Ww1A2_LX8d8.webp" alt="Dewey" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0;"><strong>Dewey</strong></p>
+                                    </div>
+                                </div>
+                                
+                                <h4 style="color: #bb86fc;">Comics</h4>
+                                
+                                <!-- ??? -->
+                                <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                    <summary style="padding: 0.75rem; cursor: pointer;">???</summary>
+                                    <div style="padding: 0 1rem 1rem 1rem;">
+                                        <p style="margin-bottom: 1rem;">
+                                            <a href="https://x.com/Official_ALNST/status/1816760370343629167">Original</a><br>
+                                            <a href="https://x.com/WhataFruit/status/1844192379009630297">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                                        </p>
+                                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                            <img src="https://pbs.twimg.com/media/GZfilO2WAAIBzyF?format=jpg&name=large" alt="??? panel 1" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZfilOhXIAY3T57?format=jpg&name=large" alt="??? panel 2" style="max-width: 100%; border-radius: 6px;">
+                                        </div>
+                                        <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                                    </div>
+                                </details>
+
+                                <h4 style="color: #bb86fc;">Additional Content</h4>
+                                <ul>
+                                    <li>
+                                        📰 <a href="https://www.patreon.com/posts/kor-eng-jp-alien-92196417">Mizi Attacks Luka on Stage! (News Article)</a>
+                                        <span class="credit">— VIVINOS Patreon (Public Post)</span>
+                                    </li>
+                                </ul>
+
+                                <h4 style="color: #bb86fc;">Optional Extras</h4>
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/a9HBMx2KahE" title="Drunk and Party (Song)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="margin: 0.5rem 0 0 0; font-weight: 600; color: #bb86fc; text-align: center;">Drunk and Party (Song)</p>
+                                </div>
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/5swWQRic7Ow" title="Love and Peace (Song)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="margin: 0.5rem 0 0 0; font-weight: 600; color: #bb86fc; text-align: center;">Love and Peace (Song)</p>
+                                </div>
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-style: italic;">"While searching for the perpetrator who terrorized the Alien Stage performance venue, we have acquired an unidentified disk (production time and location unknown) and are currently in the process of restoring it, so please wait a moment."</p>
+                                    <span class="credit">— @Official_ALNST</span><br>
+                                    <span class="credit">— Regarding origins of Drunk and Party / Love and Peace</span>
+                                    <img src="https://pbs.twimg.com/media/GG01XhSaIAAEU41?format=jpg&name=4096x4096" alt="Unidentified disk" style="max-width: 100%; border-radius: 6px; margin-top: 0.75rem;">
+                                </div>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                </div>
+            </details>
+        </div>
+
+        <!-- ROUND 6 -->
+        <div class="round">
+            <details>
+                <summary>Round 6</summary>
+                <div class="section-content">
+                    
+                    <div class="section pre-episode">
+                        <details>
+                            <summary>Pre-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <h4 style="margin-top: 0; color: #bb86fc;">Comics</h4>
+                                
+                                <!-- Cheer Up -->
+                                <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                    <summary style="padding: 0.75rem; cursor: pointer;">Cheer Up</summary>
+                                    <div style="padding: 0 1rem 1rem 1rem;">
+                                        <p style="margin-bottom: 1rem;">
+                                            <a href="https://x.com/Official_ALNST/status/1745733577739055428">Original</a><br>
+                                            <a href="https://x.com/WhataFruit/status/1842682813465711036">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                                        </p>
+                                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                            <img src="https://pbs.twimg.com/media/GZKF8jIXEAEc6Be?format=jpg&name=large" alt="Cheer Up panel 1" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZKF8jPW4AA5ui4?format=jpg&name=large" alt="Cheer Up panel 2" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZKF8jJXAAAfO-_?format=jpg&name=large" alt="Cheer Up panel 3" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZKF8jMWIAAiR2i?format=jpg&name=large" alt="Cheer Up panel 4" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZKGKuAXYAA9Tac?format=jpg&name=large" alt="Cheer Up panel 5" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZKGKuDXYAAeXcG?format=jpg&name=large" alt="Cheer Up panel 6" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZKGKuGXsAEwkzk?format=jpg&name=large" alt="Cheer Up panel 7" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZKGKuGXwAAHsBu?format=jpg&name=large" alt="Cheer Up panel 8" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZKGPYcWMAAyrPW?format=jpg&name=large" alt="Cheer Up panel 9" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZKGPYfWkAAUkds?format=jpg&name=large" alt="Cheer Up panel 10" style="max-width: 100%; border-radius: 6px;">
+                                        </div>
+                                        <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                                    </div>
+                                </details>
+
+                                <h4 style="color: #bb86fc;">Additional Content</h4>
+                                <ul>
+                                    <li>
+                                        📰 <a href="https://www.patreon.com/posts/kor-eng-jp-ivan-99972496">Ivan Interview (News Article)</a>
+                                        <span class="credit">— VIVINOS Patreon (Public Post)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section episode">
+                        <details>
+                            <summary>Episode</summary>
+                            <div class="content">
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/SV9SwKd6J3w" title="ALIEN STAGE - Round 6" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="margin: 0.5rem 0 0 0; font-weight: 600; color: #bb86fc; text-align: center;">ALIEN STAGE - Round 6</p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section post-episode">
+                        <details>
+                            <summary>Post-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <h4 style="margin-top: 0; color: #bb86fc;">Introduced Characters</h4>
+                                <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                                    <div style="flex: 1; min-width: 120px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://i.namu.wiki/i/ZQ0uZboZjsCOJs3lnKHDfVbecOY7VKneUSBem3yhjTZ9NzS1aWqj5LK4O8yon4OI47u0n7zv7S5_9CxyOxjhvI98_LQro_QqsPNviccDdgWmgTKFv-ZFJhCX_QpfKznV1iZ8MTsT3txo8Peko-WWJ3gZ4QU8RoyuFB_I7XZb9ig.webp" alt="Unsha" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0;"><strong>Unsha</strong> — Ivan's Guardian</p>
+                                    </div>
+                                    <div style="flex: 1; min-width: 120px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://static.wikia.nocookie.net/alien-stage/images/1/16/Urak_round_6_3.jpeg/revision/latest/scale-to-width-down/1000?cb=20240802211720" alt="Urak" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0;"><strong>Urak</strong> — Till's Guardian</p>
+                                    </div>
+                                </div>
+
+                                <h4 style="color: #bb86fc;">Comics</h4>
+                                
+                                <!-- Ivan and Sua -->
+                                <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                    <summary style="padding: 0.75rem; cursor: pointer;">Ivan and Sua</summary>
+                                    <div style="padding: 0 1rem 1rem 1rem;">
+                                        <p style="margin-bottom: 1rem;">
+                                            <a href="https://x.com/Official_ALNST/status/1753342498163118482">Original</a><br>
+                                            <a href="https://x.com/WhataFruit/status/1843089322020683877">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                                        </p>
+                                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                            <img src="https://pbs.twimg.com/media/GZP38fMXAAEqDoZ?format=jpg&name=large" alt="Ivan and Sua panel 1" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZP38fqWUAEl-GA?format=jpg&name=large" alt="Ivan and Sua panel 2" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZP38fMXAAA224a?format=jpg&name=large" alt="Ivan and Sua panel 3" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZP38fPW0AAaVjY?format=jpg&name=large" alt="Ivan and Sua panel 4" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZP3_rJWQAAENln?format=jpg&name=large" alt="Ivan and Sua panel 5" style="max-width: 100%; border-radius: 6px;">
+                                        </div>
+                                        <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                                    </div>
+                                </details>
+
+                                <!-- Confession -->
+                                <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                    <summary style="padding: 0.75rem; cursor: pointer;">Confession</summary>
+                                    <div style="padding: 0 1rem 1rem 1rem;">
+                                        <p style="margin-bottom: 1rem;">
+                                            <a href="https://x.com/Official_ALNST/status/1778709666161418340">Original</a><br>
+                                            <a href="https://x.com/WhataFruit/status/1843383230382387397">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                                        </p>
+                                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                            <img src="https://pbs.twimg.com/media/GZUDQGWWEAA7LcN?format=jpg&name=medium" alt="Confession panel 1" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZUDQGnWsAAHnqs?format=jpg&name=medium" alt="Confession panel 2" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZUDQGhXQAAl4G5?format=jpg&name=medium" alt="Confession panel 3" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZUDQGgXQAAxudL?format=jpg&name=medium" alt="Confession panel 4" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZUDTxWWwAAz3U9?format=jpg&name=medium" alt="Confession panel 5" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZUDVglXMAA1cBf?format=jpg&name=medium" alt="Confession panel 6" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZUDZe4XsAAfWTZ?format=jpg&name=medium" alt="Confession panel 7" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZUDZe8XAAAJH5O?format=jpg&name=medium" alt="Confession panel 8" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZUDZfLWMAAH7ZJ?format=jpg&name=medium" alt="Confession panel 9" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZUDZfLWIAABA9Y?format=jpg&name=medium" alt="Confession panel 10" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZUDcGaW4AAcCsK?format=jpg&name=medium" alt="Confession panel 11" style="max-width: 100%; border-radius: 6px;">
+                                        </div>
+                                        <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                                    </div>
+                                </details>
+
+                                <!-- Lips -->
+                                <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                    <summary style="padding: 0.75rem; cursor: pointer;">Lips</summary>
+                                    <div style="padding: 0 1rem 1rem 1rem;">
+                                        <p style="margin-bottom: 1rem;">
+                                            <a href="https://x.com/Official_ALNST/status/1814223664273105139">Original</a><br>
+                                            <a href="https://x.com/WhataFruit/status/1844110055261732890">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                                        </p>
+                                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                            <img src="https://pbs.twimg.com/media/GZeYR1cXUAAWVXG?format=jpg&name=4096x4096" alt="Lips panel 1" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZeYR1bXUAABt4U?format=jpg&name=4096x4096" alt="Lips panel 2" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GZeYR1aX0AA_3Ko?format=jpg&name=4096x4096" alt="Lips panel 3" style="max-width: 100%; border-radius: 6px;">
+                                        </div>
+                                        <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                                    </div>
+                                </details>
+
+                                <h4 style="color: #bb86fc;">Additional Content</h4>
+                                <ul>
+                                    <li>
+                                        📰 <a href="https://www.patreon.com/posts/guardian-pet-off-109311350">Guardian Interview: Pet humans trending! Raising them well pays off! (News Article)</a>
+                                        <span class="credit">— VIVINOS Patreon (Public Post)</span>
+                                    </li>
+                                </ul>
+
+                                <h4 style="color: #bb86fc;">Optional Extras</h4>
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/6Pz31RXQ_ZM" title="Nowhere (Song)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="margin: 0.5rem 0 0 0; font-weight: 600; color: #bb86fc; text-align: center;">Nowhere (Song)</p>
+                                </div>
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; margin-top: 0.5rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-style: italic;">"It is an unidentified CD found in the Anakt Warehouse. It was stored at the Anakt Garden Lost and Found Center, and records indicate it was auctioned off by an anonymous donor."</p>
+                                    <span class="credit">— @Official_ALNST</span><br>
+                                    <span class="credit">— Regarding origins of Nowhere</span>
+                                    <img src="https://pbs.twimg.com/media/Gg2CAwaaYAANTZk?format=jpg&name=small" alt="Nowhere CD" style="max-width: 100%; border-radius: 6px; margin-top: 0.75rem;">
+                                </div>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                </div>
+            </details>
+        </div>
+
+        <!-- FINAL -->
+        <div class="round">
+            <details>
+                <summary>Final</summary>
+                <div class="section-content">
+                    
+                    <div class="section pre-episode">
+                        <details>
+                            <summary>Pre-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <h4 style="margin-top: 0; color: #bb86fc;">Comics</h4>
+                                
+                                <!-- Trace -->
+                                <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                    <summary style="padding: 0.75rem; cursor: pointer;">Trace</summary>
+                                    <div style="padding: 0 1rem 1rem 1rem;">
+                                        <p style="margin-bottom: 1rem;">
+                                            <a href="https://x.com/Official_ALNST/status/1854811086215872897">Original</a><br>
+                                            <a href="https://x.com/WhataFruit/status/1854843734480797784">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                                        </p>
+                                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                            <img src="https://pbs.twimg.com/media/Gb255pYbwAAIFBe?format=jpg&name=large" alt="Trace panel 1" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb255pnaYAAvaXD?format=jpg&name=large" alt="Trace panel 2" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb255pRagAAlFD1?format=jpg&name=large" alt="Trace panel 3" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb255pRbwAIdqX2?format=jpg&name=large" alt="Trace panel 4" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb257JWa0AAefWG?format=jpg&name=large" alt="Trace panel 5" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb257JQb0AAY3MX?format=jpg&name=large" alt="Trace panel 6" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb26obCbwAANZSz?format=jpg&name=large" alt="Trace panel 7" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb26sK6agAADU-Z?format=jpg&name=large" alt="Trace panel 8" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27REcbwAAnEVy?format=jpg&name=large" alt="Trace panel 9" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27REYbwAExpsQ?format=jpg&name=large" alt="Trace panel 10" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27REZbwAAFI3J?format=jpg&name=large" alt="Trace panel 11" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27REZbwAICG3y?format=jpg&name=large" alt="Trace panel 12" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27Te7bwAI67-H?format=jpg&name=large" alt="Trace panel 13" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27Te-aAAAz4YN?format=jpg&name=large" alt="Trace panel 14" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27TfHbMAAhjzO?format=jpg&name=large" alt="Trace panel 15" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27TfPawAAMoOb?format=jpg&name=large" alt="Trace panel 16" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27WsOaMAA2mj-?format=jpg&name=large" alt="Trace panel 17" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27WsPbwAExAdg?format=jpg&name=large" alt="Trace panel 18" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27WsPbwAIDq-T?format=jpg&name=large" alt="Trace panel 19" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27YygbwAEcJn3?format=jpg&name=large" alt="Trace panel 20" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27YykawAAFgCv?format=jpg&name=large" alt="Trace panel 21" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27YyjbwAECTUo?format=jpg&name=large" alt="Trace panel 22" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27YyobwAQirKY?format=jpg&name=large" alt="Trace panel 23" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27b3LbwAAl4yj?format=jpg&name=large" alt="Trace panel 24" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27b3JacAAbUES?format=jpg&name=large" alt="Trace panel 25" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27b3TbwAAbdjb?format=jpg&name=large" alt="Trace panel 26" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27ds6bwAIIW0D?format=jpg&name=large" alt="Trace panel 27" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27ds_bwAMTmX5?format=png&name=large" alt="Trace panel 28" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27dtDbwAM18Q6?format=jpg&name=large" alt="Trace panel 29" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27f9RbwAQmV6c?format=jpg&name=large" alt="Trace panel 30" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27f9dbUAATTJT?format=jpg&name=large" alt="Trace panel 31" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/Gb27f9UawAAVkr3?format=jpg&name=large" alt="Trace panel 32" style="max-width: 100%; border-radius: 6px;">
+                                        </div>
+                                        <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                                    </div>
+                                </details>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section episode">
+                        <details>
+                            <summary>Episode</summary>
+                            <div class="content">
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/4Dr7HljrsoQ" title="ALIEN STAGE - Final" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="margin: 0.5rem 0 0 0; font-weight: 600; color: #bb86fc; text-align: center;">ALIEN STAGE - Final</p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section post-episode">
+                        <details>
+                            <summary>Post-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <h4 style="margin-top: 0; color: #bb86fc;">Bonus Songs</h4>
+
+                                <!-- Mi Vida Loca -->
+                                <div style="margin-bottom: 1rem;">
+                                    <p style="margin-bottom: 0.5rem;"><strong>Mi Vida Loca</strong></p>
+                                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/m9bZcypNr6c" title="Mi Vida Loca" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px; max-width: 560px;"></iframe>
+                                </div>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                </div>
+            </details>
+        </div>
+
+        <!-- WIEGE -->
+        <div class="round">
+            <details>
+                <summary>Wiege</summary>
+                <div class="section-content">
+                    
+                    <div class="section pre-episode">
+                        <details>
+                            <summary>Pre-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <h4 style="margin-top: 0; color: #bb86fc;">Comics</h4>
+                                
+                                <!-- Our Diva -->
+                                <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                    <summary style="padding: 0.75rem; cursor: pointer;">Our Diva</summary>
+                                    <div style="padding: 0 1rem 1rem 1rem;">
+                                        <p style="margin-bottom: 1rem;">
+                                            <a href="https://x.com/Official_ALNST/status/1877664231006339275">Original</a><br>
+                                            <a href="https://x.com/WhataFruit/status/1879231936599838999">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                                        </p>
+                                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                            <img src="https://pbs.twimg.com/media/GhRe1ScXkAAGVL0?format=jpg&name=4096x4096" alt="Our Diva panel 1" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRe1SeWQAAeXmV?format=jpg&name=4096x4096" alt="Our Diva panel 2" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRe1SjWsAAb-JN?format=jpg&name=4096x4096" alt="Our Diva panel 3" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRe1SdXAAAmBDH?format=jpg&name=4096x4096" alt="Our Diva panel 4" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhSiPFcXgAA3X5z?format=jpg&name=4096x4096" alt="Our Diva panel 5" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRe3qOWoAAi7U_?format=jpg&name=4096x4096" alt="Our Diva panel 6" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRe3qQWYAAG8_S?format=jpg&name=4096x4096" alt="Our Diva panel 7" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRe3qSXcAAv7DV?format=jpg&name=4096x4096" alt="Our Diva panel 8" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRe6HVWEAEzFtV?format=jpg&name=4096x4096" alt="Our Diva panel 9" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRe6HWWEAA4kL1?format=jpg&name=4096x4096" alt="Our Diva panel 10" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRe8fGW0AAc-O2?format=jpg&name=4096x4096" alt="Our Diva panel 11" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRe8fFWgAA3xSF?format=jpg&name=4096x4096" alt="Our Diva panel 12" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRe8fMXUAAvKJ-?format=jpg&name=4096x4096" alt="Our Diva panel 13" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRe_BWWYAAwZoB?format=jpg&name=4096x4096" alt="Our Diva panel 14" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRe_BWWsAEbcKv?format=jpg&name=4096x4096" alt="Our Diva panel 15" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRe_BWXUAAvzy7?format=jpg&name=4096x4096" alt="Our Diva panel 16" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfCl-WEAA2zkW?format=jpg&name=4096x4096" alt="Our Diva panel 17" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfCl-XEAAVy8B?format=jpg&name=4096x4096" alt="Our Diva panel 18" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfCl_XYAAb0cO?format=jpg&name=4096x4096" alt="Our Diva panel 19" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfCl_WAAAaxsM?format=jpg&name=4096x4096" alt="Our Diva panel 20" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfFXsWkAAxBgm?format=jpg&name=4096x4096" alt="Our Diva panel 21" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfFXwWcAAp6RK?format=jpg&name=4096x4096" alt="Our Diva panel 22" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfFXwXMAApgzh?format=png&name=4096x4096" alt="Our Diva panel 23" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfIHdXIAECcA_?format=jpg&name=4096x4096" alt="Our Diva panel 24" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfIHfXwAEpqH_?format=jpg&name=4096x4096" alt="Our Diva panel 25" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfIHgWcAEYBsc?format=jpg&name=4096x4096" alt="Our Diva panel 26" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfIHjXIAAysfj?format=jpg&name=4096x4096" alt="Our Diva panel 27" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfL4cXwAAyCZu?format=jpg&name=4096x4096" alt="Our Diva panel 28" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfL4kXkAAALbf?format=jpg&name=4096x4096" alt="Our Diva panel 29" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfL4hWUAA5Wck?format=jpg&name=4096x4096" alt="Our Diva panel 30" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfL4hWgAAmUJS?format=jpg&name=4096x4096" alt="Our Diva panel 31" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfOcsWAAErop1?format=jpg&name=4096x4096" alt="Our Diva panel 32" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfOcvWIAARH3Y?format=jpg&name=4096x4096" alt="Our Diva panel 33" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfQT0WsAAjO2i?format=jpg&name=4096x4096" alt="Our Diva panel 34" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfQT0WwAAJNCa?format=jpg&name=4096x4096" alt="Our Diva panel 35" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfQTzXgAANsyo?format=jpg&name=4096x4096" alt="Our Diva panel 36" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfQT1XsAAmUYD?format=jpg&name=4096x4096" alt="Our Diva panel 37" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfTcuW4AAywMe?format=jpg&name=4096x4096" alt="Our Diva panel 38" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfTctWkAAqin8?format=jpg&name=4096x4096" alt="Our Diva panel 39" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfTcuXQAAavfr?format=jpg&name=4096x4096" alt="Our Diva panel 40" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfXW7WIAAs-dT?format=jpg&name=4096x4096" alt="Our Diva panel 41" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfXW-XcAAAgMq?format=jpg&name=4096x4096" alt="Our Diva panel 42" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfXW9WYAAtY3x?format=jpg&name=4096x4096" alt="Our Diva panel 43" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfXXVWcAAFY33?format=jpg&name=4096x4096" alt="Our Diva panel 44" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfZqzXQAA5iF2?format=jpg&name=4096x4096" alt="Our Diva panel 45" style="max-width: 100%; border-radius: 6px;">
+                                            <img src="https://pbs.twimg.com/media/GhRfcbxXMAA5E-f?format=jpg&name=4096x4096" alt="Our Diva panel 46" style="max-width: 100%; border-radius: 6px;">
+                                        </div>
+                                        <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                                    </div>
+                                </details>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section episode">
+                        <details>
+                            <summary>Episode</summary>
+                            <div class="content">
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/rrngM9DmDfk" title="ALIEN STAGE - Wiege" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="margin: 0.5rem 0 0 0; font-weight: 600; color: #bb86fc; text-align: center;">ALIEN STAGE - Wiege</p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section post-episode">
+                        <details>
+                            <summary>Post-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <h4 style="margin-top: 0; color: #bb86fc;">Introduced Characters</h4>
+                                <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                                    <div style="flex: 1; min-width: 120px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <img src="https://imgs.search.brave.com/NveX3_yYeZFyqWnHJ04p7G-NvkkzZ8ETP0HOxCFdEI8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tdWRh/ZS5uZXQvdXBsb2Fk/cy85NjE3NDY0L0w2/a1JzRk1-eTh4Y254/ajJuNTQucG5n" alt="Jacob" style="max-width: 100%; border-radius: 6px; margin-bottom: 0.5rem;">
+                                        <p style="margin: 0;"><strong>Jacob</strong></p>
+                                    </div>
+                                </div>
+
+                                <h4 style="color: #bb86fc;">Comics</h4>
+                                
+                                <p style="margin-bottom: 0.75rem;">
+                                    <a href="https://www.patreon.com/posts/en-arise-and-122759506">Arise and Walk</a> — VIVINOS Patreon (Public Post)
+                                </p>
+
+                                <h4 style="margin-top: 1.5rem; color: #bb86fc;">Bonus Songs</h4>
+
+                                <!-- Take My Hand -->
+                                <div style="margin-bottom: 1rem;">
+                                    <p style="margin-bottom: 0.5rem;"><strong>Take My Hand</strong></p>
+                                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/HCiZVlBf_SI" title="Take My Hand" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px; max-width: 560px;"></iframe>
+                                </div>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                </div>
+            </details>
+        </div>
+
+        <!-- KARMA -->
+        <div class="round">
+            <details>
+                <summary>Karma</summary>
+                <div class="section-content">
+                    
+                    <p style="background: rgba(255, 100, 100, 0.15); border: 1px solid rgba(255, 100, 100, 0.3); padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; color: #ff8a8a;">
+                        ⚠️ <strong>Content Warning:</strong> This section contains more blood and darker themes than previous sections.
+                    </p>
+
+                    <div class="section pre-episode">
+                        <details>
+                            <summary>Pre-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <h4 style="margin-top: 0; color: #bb86fc;">Comics</h4>
+                                
+                                <p style="margin-bottom: 0.75rem;">
+                                    <a href="https://www.patreon.com/posts/en-true-face-130837905">The True Face</a> — VIVINOS Patreon (Public Post)
+                                </p>
+                                <p style="margin-bottom: 0.75rem;">
+                                    <a href="https://www.patreon.com/posts/131367524">My Fragile God, Fading Fast</a> — VIVINOS Patreon (Public Post)
+                                </p>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section episode">
+                        <details>
+                            <summary>Episode</summary>
+                            <div class="content">
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/e8lSYc3WvJ8" title="ALIEN STAGE - Karma" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="margin: 0.5rem 0 0 0; font-weight: 600; color: #bb86fc; text-align: center;">ALIEN STAGE - Karma</p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section post-episode">
+                        <details>
+                            <summary>Post-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <h4 style="margin-top: 0; color: #bb86fc;">Comics</h4>
+                                
+                                <p style="margin-bottom: 0.75rem;">
+                                    <a href="https://www.patreon.com/posts/en-witchs-133322072">The Witch's Decision</a> — VIVINOS Patreon (Public Post)
+                                </p>
+                                
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                </div>
+            </details>
+        </div>
+
+        <!-- Post -->
+        <div class="round">
+            <details>
+                <summary>Post-Karma</summary>
+                <div class="round-content">
+
+                    <!-- Scars -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">Scars (Comic)</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <p style="margin-bottom: 1rem;">
+                                <a href="https://x.com/Official_ALNST/status/1943596182900461912">Original</a> | 
+                                <a href="https://x.com/alnstmiwa/status/1943713283741302801">Translation Credits</a> — @alnstmiwa
+                            </p>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <img src="https://pbs.twimg.com/media/GvluWHtaEAAsBle?format=jpg&name=large" alt="Scars panel 1" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvluXxOWcAAJVqd?format=png&name=large" alt="Scars panel 2" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvluZy_boAA3gRw?format=png&name=large" alt="Scars panel 3" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlvXRHXYAAYLK1?format=jpg&name=large" alt="Scars panel 4" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlvZcTawAAwrkr?format=png&name=large" alt="Scars panel 5" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlvcuyaEAAlupB?format=png&name=large" alt="Scars panel 6" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlveBgbQAAPizK?format=png&name=large" alt="Scars panel 7" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlvfoIawAANc7x?format=png&name=large" alt="Scars panel 8" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlvikAbIAAQvGW?format=png&name=large" alt="Scars panel 9" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlvlMqacAANOPR?format=png&name=large" alt="Scars panel 10" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/Gvlvoi0WcAAiO0D?format=png&name=large" alt="Scars panel 11" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlvuuDXMAE_1Fe?format=png&name=large" alt="Scars panel 12" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/Gvlvz3qaMAAu4Er?format=jpg&name=large" alt="Scars panel 13" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlvzyZXMAI3pi3?format=jpg&name=large" alt="Scars panel 14" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/Gvlv2ctaAAA_ZpC?format=png&name=large" alt="Scars panel 15" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/Gvlv5UCa0AAAZNT?format=jpg&name=large" alt="Scars panel 16" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/Gvlv7zBa0AAmwVX?format=jpg&name=large" alt="Scars panel 17" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/Gvlv9_DXMBElsKq?format=jpg&name=large" alt="Scars panel 18" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlwCqDXMAU0G0u?format=png&name=large" alt="Scars panel 19" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlwCy5bQAAm8V9?format=png&name=large" alt="Scars panel 20" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlwPkHXYAASyqL?format=jpg&name=large" alt="Scars panel 21" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlwPi7aEAAhmYV?format=png&name=large" alt="Scars panel 22" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlwPpYbIAAzaCi?format=png&name=large" alt="Scars panel 23" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlwPpYWAAA12wD?format=jpg&name=large" alt="Scars panel 24" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlwXKjXMAIRRJ9?format=png&name=large" alt="Scars panel 25" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlwXJ6bYAANBIL?format=jpg&name=large" alt="Scars panel 26" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlwyEQXMAIyZtU?format=png&name=large" alt="Scars panel 27" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlwyD7b0AAI2Jf?format=jpg&name=large" alt="Scars panel 28" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlwyEWXMAYl-CE?format=png&name=large" alt="Scars panel 29" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/Gvlwz4KbsAAfgsd?format=jpg&name=large" alt="Scars panel 30" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/Gvlw7YnbwAEg47I?format=jpg&name=large" alt="Scars panel 31" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/Gvlw7ZVWEAAOz4i?format=jpg&name=large" alt="Scars panel 32" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlxEX3b0AAx12F?format=jpg&name=large" alt="Scars panel 33" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlxPWMW8AEfF9L?format=jpg&name=large" alt="Scars panel 34" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlxPWEXMAojRYp?format=jpg&name=large" alt="Scars panel 35" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlxPVnbAAA2aM_?format=jpg&name=large" alt="Scars panel 36" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlxitwbAAA-LqY?format=jpg&name=large" alt="Scars panel 37" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlxiuoXkAAiox8?format=jpg&name=large" alt="Scars panel 38" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/Gvlxit2aYAA8svT?format=jpg&name=large" alt="Scars panel 39" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlxxCUaoAAQ6Fv?format=jpg&name=large" alt="Scars panel 40" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlxxCQbIAAv65f?format=jpg&name=large" alt="Scars panel 41" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GvlxzK4XMAMnu_q?format=jpg&name=large" alt="Scars panel 42" style="max-width: 100%; border-radius: 6px;">
+                            </div>
+                            <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                        </div>
+                    </details>
+
+                    <!-- Remember Everything -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">Remember Everything (Comic)</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <p style="margin-bottom: 0.5rem;">50 pages — Read on Patreon:</p>
+                            <p><a href="https://www.patreon.com/posts/en-remember-134394612">Remember Everything</a> — VIVINOS Patreon (Public Post)</p>
+                        </div>
+                    </details>
+
+                    <!-- Scars (Song) -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">Scars (Song)</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <iframe width="100%" height="315" src="https://www.youtube.com/embed/CKtp0KUlCIs" title="Scars" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px; max-width: 560px;"></iframe>
+                        </div>
+                    </details>
+
+                    <!-- bon bon Jellyfish Planet -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">bon bon Jellyfish Planet (Song)</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <iframe width="100%" height="315" src="https://www.youtube.com/embed/JJg12g-J8cA" title="bon bon Jellyfish Planet" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px; max-width: 560px;"></iframe>
+                        </div>
+                    </details>
+
+                    <!-- Addicted -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">Addicted (Song)</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <iframe width="100%" height="315" src="https://www.youtube.com/embed/2oWO03oynbQ" title="Addicted" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px; max-width: 560px;"></iframe>
+                        </div>
+                    </details>
+
+                    <!-- Sacred Light -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">Sacred Light (Song)</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <iframe width="100%" height="315" src="https://www.youtube.com/embed/tV6p8yG6l0U" title="Sacred Light" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px; max-width: 560px;"></iframe>
+                        </div>
+                    </details>
+
+                </div>
+            </details>
+        </div>
+
+        <!-- EXTRAS -->
+        <div class="round">
+            <details>
+                <summary>EXTRAS</summary>
+                <div class="round-content">
+
+                    <!-- Cover Songs -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">Cover Songs</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <p style="margin-bottom: 1.5rem; font-style: italic;">Voice actors covering each other's songs from the series.</p>
+                            
+                            <!-- Sweet Dream -->
+                            <h5 style="color: #bb86fc; margin-bottom: 0.5rem;">Sweet Dream</h5>
+                            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                                <div style="display: inline-block; margin-right: 1rem; margin-bottom: 1rem;">
+                                    <iframe width="320" height="180" src="https://www.youtube.com/embed/kNF7T0MNnTE" title="Sweet Dream - Luka ver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="font-size: 0.85rem; margin-top: 0.25rem; text-align: center;">Luka ver</p>
+                                </div>
+                            </div>
+
+                            <!-- My Clematis -->
+                            <h5 style="color: #bb86fc; margin-bottom: 0.5rem;">My Clematis</h5>
+                            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                                <div style="display: inline-block; margin-right: 1rem; margin-bottom: 1rem;">
+                                    <iframe width="320" height="180" src="https://www.youtube.com/embed/dMr4kGqy4Iw" title="My Clematis - Ivan & Till ver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="font-size: 0.85rem; margin-top: 0.25rem; text-align: center;">Ivan & Till ver</p>
+                                </div>
+                                <div style="display: inline-block; margin-right: 1rem; margin-bottom: 1rem;">
+                                    <iframe width="320" height="180" src="https://www.youtube.com/embed/pZ1mQj2bOME" title="My Clematis - Luka & Hyuna ver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="font-size: 0.85rem; margin-top: 0.25rem; text-align: center;">Luka & Hyuna ver</p>
+                                </div>
+                            </div>
+
+                            <!-- Unknown: Till the End -->
+                            <h5 style="color: #bb86fc; margin-bottom: 0.5rem;">Unknown: Till the End</h5>
+                            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                                <div style="display: inline-block; margin-right: 1rem; margin-bottom: 1rem;">
+                                    <iframe width="320" height="180" src="https://www.youtube.com/embed/xDhZdZrQMfM" title="Unknown - Mizi & Till ver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="font-size: 0.85rem; margin-top: 0.25rem; text-align: center;">Mizi & Till ver</p>
+                                </div>
+                            </div>
+
+                            <!-- Black Sorrow -->
+                            <h5 style="color: #bb86fc; margin-bottom: 0.5rem;">Black Sorrow</h5>
+                            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                                <div style="display: inline-block; margin-right: 1rem; margin-bottom: 1rem;">
+                                    <iframe width="320" height="180" src="https://www.youtube.com/embed/GN_-U5BCtK8" title="Black Sorrow - Mizi ver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="font-size: 0.85rem; margin-top: 0.25rem; text-align: center;">Mizi ver</p>
+                                </div>
+                                <div style="display: inline-block; margin-right: 1rem; margin-bottom: 1rem;">
+                                    <iframe width="320" height="180" src="https://www.youtube.com/embed/L13-3CFNxcU" title="Black Sorrow - Hyuna ver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="font-size: 0.85rem; margin-top: 0.25rem; text-align: center;">Hyuna ver</p>
+                                </div>
+                            </div>
+
+                            <!-- Ruler of My Heart -->
+                            <h5 style="color: #bb86fc; margin-bottom: 0.5rem;">Ruler of My Heart</h5>
+                            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                                <div style="display: inline-block; margin-right: 1rem; margin-bottom: 1rem;">
+                                    <iframe width="320" height="180" src="https://www.youtube.com/embed/4NJ1X1A8lcY" title="Ruler of My Heart - Till ver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="font-size: 0.85rem; margin-top: 0.25rem; text-align: center;">Till ver</p>
+                                </div>
+                                <div style="display: inline-block; margin-right: 1rem; margin-bottom: 1rem;">
+                                    <iframe width="320" height="180" src="https://www.youtube.com/embed/-VXKHs-Aus4" title="Ruler of My Heart - Hyuna ver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="font-size: 0.85rem; margin-top: 0.25rem; text-align: center;">Hyuna ver</p>
+                                </div>
+                            </div>
+
+                            <!-- All In -->
+                            <h5 style="color: #bb86fc; margin-bottom: 0.5rem;">All In</h5>
+                            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                                <div style="display: inline-block; margin-right: 1rem; margin-bottom: 1rem;">
+                                    <iframe width="320" height="180" src="https://www.youtube.com/embed/8D6PAsCcljs" title="All In - Till ver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="font-size: 0.85rem; margin-top: 0.25rem; text-align: center;">Till ver</p>
+                                </div>
+                                <div style="display: inline-block; margin-right: 1rem; margin-bottom: 1rem;">
+                                    <iframe width="320" height="180" src="https://www.youtube.com/embed/SzHG9PFY2OA" title="All In - Ivan ver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="font-size: 0.85rem; margin-top: 0.25rem; text-align: center;">Ivan ver</p>
+                                </div>
+                                <div style="display: inline-block; margin-right: 1rem; margin-bottom: 1rem;">
+                                    <iframe width="320" height="180" src="https://www.youtube.com/embed/APDVkIs_tTc" title="All In - Luka ver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="font-size: 0.85rem; margin-top: 0.25rem; text-align: center;">Luka ver</p>
+                                </div>
+                            </div>
+
+                            <!-- Cure -->
+                            <h5 style="color: #bb86fc; margin-bottom: 0.5rem;">Cure</h5>
+                            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                                <div style="display: inline-block; margin-right: 1rem; margin-bottom: 1rem;">
+                                    <iframe width="320" height="180" src="https://www.youtube.com/embed/JvaD6_Olw9I" title="Cure - Mizi & Sua ver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="font-size: 0.85rem; margin-top: 0.25rem; text-align: center;">Mizi & Sua ver</p>
+                                </div>
+                            </div>
+
+                            <!-- Blink Gone -->
+                            <h5 style="color: #bb86fc; margin-bottom: 0.5rem;">Blink Gone</h5>
+                            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                                <div style="display: inline-block; margin-right: 1rem; margin-bottom: 1rem;">
+                                    <iframe width="320" height="180" src="https://www.youtube.com/embed/0Ed7i0DHRUo" title="Blink Gone - Mizi & Ivan ver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="font-size: 0.85rem; margin-top: 0.25rem; text-align: center;">Mizi & Ivan ver</p>
+                                </div>
+                            </div>
+
+                            <!-- Wiege -->
+                            <h5 style="color: #bb86fc; margin-bottom: 0.5rem;">Wiege</h5>
+                            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                                <div style="display: inline-block; margin-right: 1rem; margin-bottom: 1rem;">
+                                    <iframe width="320" height="180" src="https://www.youtube.com/embed/VxC-2TNoD6E" title="Wiege - Mizi & Sua ver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="font-size: 0.85rem; margin-top: 0.25rem; text-align: center;">Mizi & Sua ver</p>
+                                </div>
+                                <div style="display: inline-block; margin-right: 1rem; margin-bottom: 1rem;">
+                                    <iframe width="320" height="180" src="https://www.youtube.com/embed/VBoksRsgvo4" title="Wiege - Till & Ivan ver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="font-size: 0.85rem; margin-top: 0.25rem; text-align: center;">Till & Ivan ver</p>
+                                </div>
+                            </div>
+
+                            <!-- Karma -->
+                            <h5 style="color: #bb86fc; margin-bottom: 0.5rem;">Karma</h5>
+                            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.5rem;">
+                                <div style="display: inline-block; margin-right: 1rem; margin-bottom: 1rem;">
+                                    <iframe width="320" height="180" src="https://www.youtube.com/embed/08kKfuKHqhQ" title="Karma - Luka & Hyuna ver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="font-size: 0.85rem; margin-top: 0.25rem; text-align: center;">Luka & Hyuna ver</p>
+                                </div>
+                                <div style="display: inline-block; margin-right: 1rem; margin-bottom: 1rem;">
+                                    <iframe width="320" height="180" src="https://www.youtube.com/embed/R2IrYcOu7Ds" title="Karma - Till ver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 6px;"></iframe>
+                                    <p style="font-size: 0.85rem; margin-top: 0.25rem; text-align: center;">Till ver</p>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Guardians -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">Guardians</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <p style="margin-bottom: 1rem; font-style: italic;">The alien "owners" of the main characters.</p>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                    <img src="https://i.namu.wiki/i/ZQ0uZboZjsCOJs3lnKHDfYRCWltfEiED5P8wLYgHNnnJPb9kCVHsZRgZdk4IzWAht-ZSfmDmRWBsnKfHVPR9_vEp1p5zEntVoZJiEZDOcfZzd3ccAum9dnjUuo0_8dF5Wk5gWWTV9vSaTnavZ5swRUnr9VNNuFmqBmyYWmSPq_g.webp" alt="Shine" style="width: 100%; height: 150px; object-fit: cover; border-radius: 6px; margin-bottom: 0.5rem;">
+                                    <p style="margin: 0;"><strong>Shine</strong></p>
+                                    <p style="margin: 0; font-size: 0.85rem; color: #b0b0b0;">Mizi's Guardian</p>
+                                </div>
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                    <img src="https://i.namu.wiki/i/ZQ0uZboZjsCOJs3lnKHDfeQVYOaf1L4rwteyFqAvpPYzy3CUEOt8p-_Vd3ez_6hpGxii8uOfwnLrGR5DbQmJ5yzDp7MTnL8aMe0dpUvZS8Yy1EPogpeSAsxnXhdFvRDXTnXS0jVt7nmxf779qxkJfQ3pD92ZRNsD7sPOAn2PmFE.webp" alt="Nigeh" style="width: 100%; height: 150px; object-fit: cover; border-radius: 6px; margin-bottom: 0.5rem;">
+                                    <p style="margin: 0;"><strong>Nigeh</strong></p>
+                                    <p style="margin: 0; font-size: 0.85rem; color: #b0b0b0;">Sua's Guardian</p>
+                                </div>
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                    <img src="https://static.wikia.nocookie.net/alien-stage/images/1/16/Urak_round_6_3.jpeg/revision/latest/scale-to-width-down/1000?cb=20240802211720" alt="Urak" style="width: 100%; height: 150px; object-fit: cover; border-radius: 6px; margin-bottom: 0.5rem;">
+                                    <p style="margin: 0;"><strong>Urak</strong></p>
+                                    <p style="margin: 0; font-size: 0.85rem; color: #b0b0b0;">Till's Guardian</p>
+                                </div>
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                    <img src="https://i.namu.wiki/i/ZQ0uZboZjsCOJs3lnKHDfVbecOY7VKneUSBem3yhjTZ9NzS1aWqj5LK4O8yon4OI47u0n7zv7S5_9CxyOxjhvI98_LQro_QqsPNviccDdgWmgTKFv-ZFJhCX_QpfKznV1iZ8MTsT3txo8Peko-WWJ3gZ4QU8RoyuFB_I7XZb9ig.webp" alt="Unsha" style="width: 100%; height: 150px; object-fit: cover; border-radius: 6px; margin-bottom: 0.5rem;">
+                                    <p style="margin: 0;"><strong>Unsha</strong></p>
+                                    <p style="margin: 0; font-size: 0.85rem; color: #b0b0b0;">Ivan's Guardian</p>
+                                </div>
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                    <img src="https://static.wikia.nocookie.net/alien-stage/images/6/6a/Heperu_Round_5.png/revision/latest/scale-to-width-down/1000?cb=20240602043413" alt="Heperu" style="width: 100%; height: 150px; object-fit: cover; border-radius: 6px; margin-bottom: 0.5rem;">
+                                    <p style="margin: 0;"><strong>Heperu</strong></p>
+                                    <p style="margin: 0; font-size: 0.85rem; color: #b0b0b0;">Luka's Guardian</p>
+                                </div>
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; text-align: center;">
+                                    <img src="https://i.namu.wiki/i/ZQ0uZboZjsCOJs3lnKHDfYr1Ai18skWmvipH9N5mlXW9XpqbAPpxN7N7T17xkUjy50cofWIV2958lloDpPZpyIjmaH2mKA8gQhcWNcalm2_qcEfyvb9jp6mUmZQYCJ4T0cLXe-eV8g-HbK4sxlRaCqxr9borix6HfN8Si0mGflI.webp" alt="Phan" style="width: 100%; height: 150px; object-fit: cover; border-radius: 6px; margin-bottom: 0.5rem;">
+                                    <p style="margin: 0;"><strong>Phan</strong></p>
+                                    <p style="margin: 0; font-size: 0.85rem; color: #b0b0b0;">Hyuna's Guardian</p>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Comics -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">Comics</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <p style="margin-bottom: 1rem; font-style: italic;">Standalone comics that don't fit a specific episode.</p>
+
+                    <!-- Food preferences -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">Food Preferences</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <p style="margin-bottom: 1rem;">
+                                <a href="https://x.com/Official_ALNST/status/1826907251237638426">Original</a><br>
+                                <a href="https://x.com/WhataFruit/status/1844360881284792503">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                            </p>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <img src="https://pbs.twimg.com/media/GZh8KbpXQAEnDtd?format=jpg&name=medium" alt="Food preferences panel 1" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZh8KbNW4AAW302?format=jpg&name=medium" alt="Food preferences panel 2" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZh8KbMWUAwxTn0?format=jpg&name=medium" alt="Food preferences panel 3" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZh8Kb6XYAsF_n4?format=jpg&name=medium" alt="Food preferences panel 4" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZh8NZXWAAY5CIK?format=jpg&name=medium" alt="Food preferences panel 5" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZh8NZYXkAEPnPQ?format=jpg&name=medium" alt="Food preferences panel 6" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZh8NZbWUA4J5QC?format=jpg&name=medium" alt="Food preferences panel 7" style="max-width: 100%; border-radius: 6px;">
+                            </div>
+                            <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                        </div>
+                    </details>
+
+                    <!-- Till's birthday -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">Till's Birthday</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <p style="margin-bottom: 1rem;">
+                                <a href="https://x.com/Official_ALNST/status/1803804998721261880">Original</a><br>
+                                <a href="https://x.com/WhataFruit/status/1843848040177946819">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                            </p>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <img src="https://pbs.twimg.com/media/GZapu3iXwAAI9Ij?format=jpg&name=large" alt="Till's birthday panel 1" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZapu3jWoAAfoWj?format=jpg&name=large" alt="Till's birthday panel 2" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZapu3kXMAA9Ntl?format=jpg&name=large" alt="Till's birthday panel 3" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZapu3jW0AEdmV8?format=jpg&name=large" alt="Till's birthday panel 4" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZaqEWxWwAApj5Y?format=jpg&name=large" alt="Till's birthday panel 5" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZaqEWzXwAAZTuE?format=jpg&name=large" alt="Till's birthday panel 6" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZaqEXFXsAAPGbZ?format=jpg&name=large" alt="Till's birthday panel 7" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZaqEXIWcAAFSd8?format=jpg&name=large" alt="Till's birthday panel 8" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZaqF5OWcAA8zBx?format=jpg&name=large" alt="Till's birthday panel 9" style="max-width: 100%; border-radius: 6px;">
+                            </div>
+                            <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                        </div>
+                    </details>
+
+                    <!-- Anakt Stretching Time -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">Anakt Stretching Time</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <p style="margin-bottom: 1rem;">
+                                <a href="https://www.instagram.com/p/Czdc-SgRBlT/?img_index=1">Original</a><br>
+                                <a href="https://x.com/WhataFruit/status/1843023318322131005">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                            </p>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <img src="https://pbs.twimg.com/media/GZO73d5XwAAFayA?format=jpg&name=medium" alt="Anakt Stretching Time panel 1" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZO73eZXsAAb7Ff?format=jpg&name=medium" alt="Anakt Stretching Time panel 2" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZO73ebWMAA-k6x?format=jpg&name=medium" alt="Anakt Stretching Time panel 3" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZO73exXAAAuCGf?format=jpg&name=medium" alt="Anakt Stretching Time panel 4" style="max-width: 100%; border-radius: 6px;">
+                            </div>
+                            <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                        </div>
+                    </details>
+
+                    <!-- Jealous -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">Jealous</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <p style="margin-bottom: 1rem;">
+                                <a href="https://www.instagram.com/p/CxC_GDJR8By/?img_index=1">Original</a><br>
+                                <a href="https://x.com/WhataFruit/status/1842957010599583970">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                            </p>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <img src="https://pbs.twimg.com/media/GZN_muHW4AAvgxA?format=jpg&name=medium" alt="Jealous panel 1" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZN_mngWMAEA35V?format=jpg&name=medium" alt="Jealous panel 2" style="max-width: 100%; border-radius: 6px;">
+                            </div>
+                            <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                        </div>
+                    </details>
+
+                    <!-- Helli Gelli -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">Helli Gelli</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <p style="margin-bottom: 1rem;">
+                                <a href="https://x.com/Official_ALNST/status/1743195633832337508">Original</a><br>
+                                <a href="https://x.com/WhataFruit/status/1842612226139537700">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                            </p>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <img src="https://pbs.twimg.com/media/GZJGCjtWgAEhwUE?format=jpg&name=4096x4096" alt="Helli Gelli panel 1" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZJGCkTWMAAqCAC?format=png&name=4096x4096" alt="Helli Gelli panel 2" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZJGCjwX0AEhL_a?format=png&name=4096x4096" alt="Helli Gelli panel 3" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZJGCjyXwAEkvQM?format=jpg&name=4096x4096" alt="Helli Gelli panel 4" style="max-width: 100%; border-radius: 6px;">
+                            </div>
+                            <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                        </div>
+                    </details>
+
+                    <!-- Delicate -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">Delicate</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <p style="margin-bottom: 1rem;">
+                                <a href="https://x.com/Official_ALNST/status/1689925874022596608">Original</a><br>
+                                <a href="https://x.com/WhataFruit/status/1842307461992022146">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                            </p>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <img src="https://pbs.twimg.com/media/GZEwoJuWEAAo-C8?format=jpg&name=large" alt="Delicate panel 1" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GZEwoJjW4AA_NK1?format=jpg&name=large" alt="Delicate panel 2" style="max-width: 100%; border-radius: 6px;">
+                            </div>
+                            <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                        </div>
+                    </details>
+
+                    <!-- Sua's Hair -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">Sua's Hair</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <p style="margin-bottom: 1rem;">
+                                <a href="https://x.com/Official_ALNST/status/1811686953177481370">Original</a><br>
+                                <a href="https://x.com/kh47uo/status/1811700863129501847">Translation</a> — <a href="https://x.com/kh47uo">@kh47uo</a>
+                            </p>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <img src="https://pbs.twimg.com/media/GSR0VJHagAEDyI7?format=jpg&name=large" alt="Sua's Hair panel 1" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GSR0VJIagAAV7Ep?format=jpg&name=large" alt="Sua's Hair panel 2" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GSR0VJHa0AAA9us?format=jpg&name=medium" alt="Sua's Hair panel 3" style="max-width: 100%; border-radius: 6px;">
+                            </div>
+                            <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                        </div>
+                    </details>
+
+                    <!-- Recollection -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">Recollection</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <p style="margin-bottom: 1rem;">
+                                <a href="https://x.com/Official_ALNST/status/1885251679731560929">Original</a>
+                            </p>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <img src="https://pbs.twimg.com/media/Gim4Ns8bUAA5X6y?format=jpg&name=4096x4096" alt="Recollection panel 1" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/Gim4OkSakAAGIdJ?format=jpg&name=4096x4096" alt="Recollection panel 2" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/Gim4PTIbgAAEU-T?format=jpg&name=4096x4096" alt="Recollection panel 3" style="max-width: 100%; border-radius: 6px;">
+                            </div>
+                            <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                        </div>
+                    </details>
+
+                    <!-- Vision After -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">Vision After</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <p style="margin-bottom: 1rem;">
+                                <a href="https://x.com/Official_ALNST/status/1867132283100307922">Original</a>
+                            </p>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <img src="https://pbs.twimg.com/media/GegZg8caEAApOz7?format=jpg&name=4096x4096" alt="Vision After panel 1" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GegZjAPbkAAugir?format=jpg&name=4096x4096" alt="Vision After panel 2" style="max-width: 100%; border-radius: 6px;">
+                                <img src="https://pbs.twimg.com/media/GegZkFhaEAMxIsx?format=jpg&name=4096x4096" alt="Vision After panel 3" style="max-width: 100%; border-radius: 6px;">
+                            </div>
+                            <button class="collapse-btn" onclick="collapseComic(this)">▲ Collapse</button>
+                        </div>
+                    </details>
+
+                        </div>
+                    </details>
+
+                    <!-- One-Off Images -->
+                    <details style="margin-bottom: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <summary style="padding: 0.75rem; cursor: pointer;">One-Off Images</summary>
+                        <div style="padding: 0 1rem 1rem 1rem;">
+                            <p style="margin-bottom: 1rem; font-style: italic;">Standalone images that aren't part of a comic series.</p>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                                <!-- Swap -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-weight: 600;">Swap</p>
+                                    <a href="https://x.com/Official_ALNST/status/1715291778419458363">
+                                        <img src="https://pbs.twimg.com/media/GZIiGi3XMAA3Txy?format=jpg&name=medium" alt="Swap" style="width: 100%; border-radius: 6px;">
+                                    </a>
+                                    <p style="margin: 0.5rem 0 0 0; font-size: 0.85rem; color: #b0b0b0;">
+                                        <a href="https://x.com/WhataFruit/status/1842572759198736517">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                                    </p>
+                                </div>
+
+                                <!-- Scars -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-weight: 600;">Scars</p>
+                                    <a href="https://x.com/Official_ALNST/status/1980834498855252393">
+                                        <img src="https://pbs.twimg.com/media/G31T3THXoAAvkYq?format=jpg&name=large" alt="Scars" style="width: 100%; border-radius: 6px;">
+                                    </a>
+                                </div>
+
+                                <!-- I'm so proud of you -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-weight: 600;">I'm so proud of you</p>
+                                    <a href="https://x.com/Official_ALNST/status/1930920098262560798">
+                                        <img src="https://pbs.twimg.com/media/GsvqwdRbMAAaAE6?format=jpg&name=4096x4096" alt="I'm so proud of you" style="width: 100%; border-radius: 6px;">
+                                    </a>
+                                </div>
+
+                                <!-- Your existence itself is my cradle -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-weight: 600;">Your existence itself is my cradle</p>
+                                    <a href="https://x.com/Official_ALNST/status/1925839137250111609">
+                                        <img src="https://pbs.twimg.com/media/Grn0QpzXkAAyhcW?format=jpg&name=4096x4096" alt="Your existence itself is my cradle" style="width: 100%; border-radius: 6px;">
+                                    </a>
+                                </div>
+
+                                <!-- Adoption Day -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-weight: 600;">Adoption Day</p>
+                                    <a href="https://x.com/Official_ALNST/status/1890053322197041307">
+                                        <img src="https://pbs.twimg.com/media/GjpI1MkaUAAG57q?format=jpg&name=4096x4096" alt="Adoption Day" style="width: 100%; border-radius: 6px;">
+                                    </a>
+                                </div>
+
+                                <!-- Soon -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-weight: 600;">Soon</p>
+                                    <a href="https://x.com/Official_ALNST/status/1887788391674065157">
+                                        <img src="https://pbs.twimg.com/media/GjKbCPabIAI5m5v?format=jpg&name=large" alt="Soon" style="width: 100%; border-radius: 6px;">
+                                    </a>
+                                </div>
+
+                                <!-- Disgust -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-weight: 600;">Disgust</p>
+                                    <a href="https://x.com/Official_ALNST/status/1880180761774432606">
+                                        <img src="https://pbs.twimg.com/media/GheOzu7bYAAzoYB?format=jpg&name=medium" alt="Disgust" style="width: 100%; border-radius: 6px;">
+                                    </a>
+                                </div>
+
+                                <!-- Untitled -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-weight: 600;">Untitled</p>
+                                    <a href="https://x.com/Official_ALNST/status/1819297097549775017">
+                                        <img src="https://pbs.twimg.com/media/GT9ivA0agAA3jSF?format=jpg&name=4096x4096" alt="Untitled" style="width: 100%; border-radius: 6px;">
+                                    </a>
+                                </div>
+
+                                <!-- Ivan's birthday -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-weight: 600;">Ivan's Birthday</p>
+                                    <a href="https://x.com/Official_ALNST/status/1757419367342428502">
+                                        <img src="https://pbs.twimg.com/media/GZXicONXgAAI162?format=png&name=900x900" alt="Ivan's Birthday" style="width: 100%; border-radius: 6px;">
+                                    </a>
+                                    <p style="margin: 0.5rem 0 0 0; font-size: 0.85rem; color: #b0b0b0;">
+                                        <a href="https://x.com/WhataFruit/status/1843628743400509691">Translation</a> — <a href="https://x.com/WhataFruit">@WhataFruit</a>
+                                    </p>
+                                </div>
+
+                                <!-- Hyun Woo, Close to Anakt -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-weight: 600;">Hyun Woo, Close to Anakt</p>
+                                    <a href="https://x.com/Official_ALNST/status/1667094185541881858">
+                                        <img src="https://pbs.twimg.com/media/FyEBFmbakAEVYHR?format=jpg&name=small" alt="Hyun Woo, Close to Anakt" style="width: 100%; border-radius: 6px;">
+                                    </a>
+                                </div>
+
+                                <!-- Untitled 2 -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-weight: 600;">Untitled</p>
+                                    <a href="https://x.com/Official_ALNST/status/1750805782478958968">
+                                        <img src="https://pbs.twimg.com/media/GEwaDpnbIAA-jk4?format=jpg&name=large" alt="Untitled" style="width: 100%; border-radius: 6px;">
+                                    </a>
+                                </div>
+
+                                <!-- Untitled 3 -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-weight: 600;">Untitled</p>
+                                    <a href="https://x.com/Official_ALNST/status/1741392910246174903">
+                                        <img src="https://pbs.twimg.com/media/GCqqpewa8AAJqeS?format=jpg&name=4096x4096" alt="Untitled" style="width: 100%; border-radius: 6px;">
+                                    </a>
+                                </div>
+
+                                <!-- Untitled 4 -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-weight: 600;">Untitled</p>
+                                    <a href="https://x.com/Official_ALNST/status/1697534763912028363">
+                                        <img src="https://pbs.twimg.com/media/F467MHVbkAA602Z?format=jpg&name=small" alt="Untitled" style="width: 100%; border-radius: 6px;">
+                                    </a>
+                                </div>
+
+                                <!-- Untitled 5 -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-weight: 600;">Untitled</p>
+                                    <a href="https://x.com/Official_ALNST/status/1692914316641493391">
+                                        <img src="https://pbs.twimg.com/media/F3zZaeiaAAAHp2S?format=jpg&name=small" alt="Untitled" style="width: 100%; border-radius: 6px;">
+                                    </a>
+                                </div>
+
+                                <!-- Untitled 6 -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-weight: 600;">Untitled</p>
+                                    <a href="https://x.com/Official_ALNST/status/1689925874030653440">
+                                        <img src="https://pbs.twimg.com/media/F3PPSsoaYAEuNRq?format=jpg&name=large" alt="Untitled" style="width: 100%; border-radius: 6px;">
+                                    </a>
+                                </div>
+
+                                <!-- Untitled 7 -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-weight: 600;">Untitled</p>
+                                    <a href="https://x.com/Official_ALNST/status/1664557472068059136">
+                                        <img src="https://pbs.twimg.com/media/FxmWR1AaMAA-zG-?format=jpg&name=small" alt="Untitled" style="width: 100%; border-radius: 6px;">
+                                    </a>
+                                </div>
+
+                                <!-- Untitled 8 -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                                    <p style="margin: 0 0 0.5rem 0; font-weight: 600;">Untitled</p>
+                                    <a href="https://x.com/Official_ALNST/status/1662020752437305346">
+                                        <img src="https://pbs.twimg.com/media/FxBDfFvaEAIGFDu?format=jpg&name=small" alt="Untitled" style="width: 100%; border-radius: 6px;">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+
+                </div>
+            </details>
+        </div>
+
+
+
+
+        <!-- Copy this block for more rounds -->
+        <!--
+        <div class="round">
+            <details>
+                <summary>Round X</summary>
+                <div class="section-content">
+                    
+                    <div class="section pre-episode">
+                        <details>
+                            <summary>Pre-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <ul>
+                                    <li><a href="#">Link</a><span class="credit">— Credit</span></li>
+                                </ul>
+                            </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section episode">
+                        <details>
+                            <summary>Episode</summary>
+                            <div class="content">
+                                <ul>
+                                    <li><a href="#">Link</a><span class="credit">— Credit</span></li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="section post-episode">
+                        <details>
+                            <summary>Post-Episode</summary>
+                            <div class="spoiler-wrapper">
+                                <div class="spoiler-overlay" onclick="revealSpoilers(this)">
+                                    <button class="spoiler-reveal-btn">⚠️ Click to Reveal Spoilers</button>
+                                </div>
+                                <div class="spoiler-content">
+                                    <div class="content">
+                                <ul>
+                                    <li><a href="#">Link</a><span class="credit">— Credit</span></li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+
+                </div>
+            </details>
+        </div>
+        -->
+
+    </div>
+    </div>
+</body>
+</html>
